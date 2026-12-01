@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revisão · Bolachas do Advento</title>
+<style>
+body{margin:0;background:#F4F1EB;color:#161616;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 5vw 8px}h1{margin:0 0 4px;font-size:24px;color:#8E3B1B}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 0}.sum span{background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 2px 8px rgba(60,35,20,.08)}
+.sum .bad{background:#FBEDEA;color:#8E2A1B}.sum .ok{background:#EEF6EE;color:#2D6A2F}
+main{padding:12px 5vw 40px;display:grid;gap:14px}
+.d{display:grid;grid-template-columns:110px 220px minmax(0,1fr);gap:16px;background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(60,35,20,.07)}
+.n{font:700 34px/1 Georgia,serif;color:#8E3B1B}.n img{display:block;width:90px;height:70px;object-fit:contain;margin-top:8px}
+.ph{display:flex;gap:6px;flex-wrap:wrap}.ph figure{margin:0;width:104px}.ph img{width:104px;height:78px;object-fit:cover;border-radius:8px;background:#eee;display:block}
+.ph figcaption{font-size:11px;color:#6E6259;word-break:break-all}
+.miss{width:104px;height:78px;border-radius:8px;background:#FBEDEA;color:#8E2A1B;font-size:11px;display:grid;place-items:center;text-align:center;padding:4px}
+h2{margin:0 0 4px;font-size:18px}.c{font-family:Georgia,serif;margin:0 0 6px}
+.t{font-size:13px;color:#6E6259;margin:0 0 6px}.tag{display:inline-block;background:#F1ECE4;border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+.links a,.links span{display:inline-block;margin:4px 8px 0 0;padding:6px 12px;border-radius:999px;background:#9A6A4F;color:#fff;text-decoration:none;font-size:13px}
+.links span{background:#E5B9AF;color:#6b1f12}
+.links small{display:block;color:#6E6259;font-size:12px;word-break:break-all}
+.extra{font-size:13px;background:#FAF7F2;border-radius:10px;padding:8px 10px;margin:6px 0 0}
+.prev{font-size:13px;margin-left:8px}
+@media(max-width:760px){.d{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Revisão dos 25 dias</h1>
+<div>Página interna para verificar textos, imagens e links. Não é pública no site.</div>
+<div class="sum" id="sum"></div></header>
+<main id="list"></main>
+<script src="dados.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EXT=['jpg','jpeg','png','webp'],D=(window.DIAS||[]).slice().sort((a,b)=>a.dia-b.dia),list=document.getElementById('list');
+let missing=0,nolink=0,found=0;
+list.innerHTML=D.map(d=>{const fotos=Array.isArray(d.fotos)?d.fotos:(d.fotos?[d.fotos]:[]),ctas=d.ctas||[];
+  ctas.forEach(c=>{if(!c.link)nolink++});
+  return `<section class="d" id="d${d.dia}"><div class="n">${d.dia}<img src="img/${esc(d.bolacha)}.webp" alt=""></div>
+  <div class="ph">${fotos.length?fotos.map(f=>`<figure data-f="${esc(f)}"><img data-b="photos/${esc(f)}" data-e="0" src="photos/${esc(f)}.jpg" alt=""><figcaption>${esc(f)}</figcaption></figure>`).join(''):'<div class="miss">Sem fotografia definida (mostra a bolacha)</div>'}</div>
+  <div><h2>${esc(d.titulo)} <a class="prev" href="embed.html?pre=${d.dia}" target="_blank">ver no calendário ↗</a></h2>
+  <p class="c">«${esc(d.carta)}»</p>
+  <p class="t">${d.local?`<span class="tag">📍 ${esc(d.local)}</span>`:''}<span class="tag">tipo: ${esc(d.tipo)}</span>${d.legenda?`<span class="tag">legenda: ${esc(d.legenda)}</span>`:''}</p>
+  ${d.info?`<div class="extra">${d.infoTitulo?`<b>${esc(d.infoTitulo)}.</b> `:''}${esc(d.info)}</div>`:''}
+  ${(d.motivos||[]).length?`<div class="extra"><ol>${d.motivos.map(m=>`<li>${esc(m)}</li>`).join('')}</ol></div>`:''}
+  ${(d.opcoes||[]).length?`<div class="extra"><b>${esc(d.pergunta)}</b><br>${d.opcoes.map((o,i)=>(i===d.resposta?'✔ ':'· ')+esc(o)).join('<br>')}</div>`:''}
+  <div class="links">${ctas.length?ctas.map(c=>c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.texto)} ↗<small style="color:#fff;opacity:.8">${esc(c.link)}</small></a>`:`<span>${esc(c.texto)} · SEM LINK</span>`).join(''):'<small>Sem botões</small>'}</div></div></section>`}).join('');
+const sum=document.getElementById('sum'),upd=()=>{sum.innerHTML=`<span>${D.length} dias</span><span class="${missing?'bad':'ok'}">${missing?missing+' imagem(ns) em falta':'Todas as imagens encontradas'}</span><span class="${nolink?'bad':'ok'}">${nolink?nolink+' botão(ões) sem link':'Todos os botões têm link'}</span>`};
+document.querySelectorAll('figure img').forEach(im=>{im.addEventListener('load',()=>{found++;upd()});im.addEventListener('error',()=>{const k=+im.dataset.e+1;if(k<EXT.length){im.dataset.e=k;im.src=im.dataset.b+'.'+EXT[k]}else{missing++;im.replaceWith(Object.assign(document.createElement('div'),{className:'miss',textContent:'Imagem em falta em photos/'}));upd()}})});
+upd();
+}
+</script>
+</body>
+</html>
