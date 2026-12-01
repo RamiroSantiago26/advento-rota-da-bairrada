@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolachas do advento · Rota da Bairrada</title>
+<meta name="description" content="O calendário do advento da Rota da Bairrada: uma bolacha por dia, de 1 a 25 de dezembro, para descobrir a Bairrada sem pressa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Sentinel;font-weight:300;font-style:normal;font-display:swap;src:url(font/Sentinel-Light.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:300;font-style:italic;font-display:swap;src:url(font/Sentinel-LightItal.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:400;font-style:normal;font-display:swap;src:url(font/Sentinel-Book.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:400;font-style:italic;font-display:swap;src:url(font/Sentinel-BookItal.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:500;font-style:normal;font-display:swap;src:url(font/Sentinel-Medium.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:500;font-style:italic;font-display:swap;src:url(font/Sentinel-MediumItal.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:600;font-style:normal;font-display:swap;src:url(font/Sentinel-Semibold.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:600;font-style:italic;font-display:swap;src:url(font/Sentinel-SemiboldItal.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:700;font-style:normal;font-display:swap;src:url(font/Sentinel-Bold.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:700;font-style:italic;font-display:swap;src:url(font/Sentinel-BoldItal.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:900;font-style:normal;font-display:swap;src:url(font/Sentinel-Black.otf) format('opentype')}
+@font-face{font-family:Sentinel;font-weight:900;font-style:italic;font-display:swap;src:url(font/Sentinel-BlackItal.otf) format('opentype')}
+
+/* VOICE: warm, playful, unhurried — a letter to Santa written by a region
+   IDEA: a baker's bench dusted with flour; each window is an iced gingerbread cookie
+   PICTURE: the brand's own cookies scattered on flour, 25 of them waiting to be bitten
+   COLOUR and TYPE: catalogue cream, terracotta serif (Fraunces), Inter for small print
+   LAYOUT: hero letter centred like the cover, then the cookie tray, then a dialog per day */
+:root{color-scheme:light;
+--bg:#EDEAE2;--bg2:#FFFFFF;--ink:#161616;
+--mute:#6E6259;--tc:#8E3B1B;--line:#E2DCD2;--brown:#9A6A4F;--brown2:#83563E;--dark:#161616;
+--icing:#FBF6EC;--serifui:'IBM Plex Serif',Georgia,serif;--sansui:'IBM Plex Sans',Inter,system-ui,sans-serif;--shadow:0 6px 20px rgba(60,35,20,.10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#EDEAE2 url(bg/natal.webp) center/cover fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:Sentinel,Fraunces,Georgia,serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);position:relative}
+
+#flour{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{min-height:min(88vh,760px);display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero .inner{position:relative;z-index:2;max-width:640px}
+.logo{display:block;margin:0 auto;width:200px;height:auto}
+.logo b{width:40px;height:40px;border:1.5px solid var(--tc);border-radius:50%;display:grid;place-items:center;font-size:20px}
+h1{font:700 clamp(40px,7vw,76px)/1.02 Sentinel,Fraunces,Georgia,serif;color:var(--tc);margin:28px 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.lead{font:400 clamp(19px,2.3vw,23px)/1.45 Sentinel,Fraunces,Georgia,serif;color:var(--ink);margin:0 auto 22px;max-width:34ch;text-wrap:balance}
+.count{color:var(--mute);font-size:15px}
+.float{position:absolute;z-index:1;filter:drop-shadow(0 10px 14px rgba(70,35,10,.18))}
+.float img{display:block;width:100%}
+@media(prefers-reduced-motion:no-preference){.float{animation:bob 7s ease-in-out infinite alternate}}
+@keyframes bob{to{translate:0 -10px}}
+.cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 32px;border-radius:999px;border:0;background:var(--brown);color:#fff;font:600 16px/1 var(--serifui);text-decoration:none;cursor:pointer;transition:background .2s}
+.cta{margin-top:12px}.cta:hover,.btn:hover{background:var(--brown2)}
+.cta:focus-visible,.btn:focus-visible,.x:focus-visible,.opt:focus-visible,select:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.tray-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;max-width:1240px;margin:0 auto 18px}
+.tray-head h2{font:700 clamp(30px,4vw,44px)/1.05 Sentinel,Fraunces,Georgia,serif;color:var(--tc);margin:0}
+.preview{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.srch{display:inline-flex;flex-direction:column;justify-content:center;background:#fff;border-radius:999px;padding:6px 22px 6px 26px;min-height:58px;box-shadow:var(--shadow)}
+.srch span{font:600 12px/1.2 var(--sansui);color:var(--dark)}
+select{font:15px var(--sansui);color:var(--dark);background:transparent;border:0;padding:2px 22px 2px 0;min-height:28px;cursor:pointer;appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23161616' stroke-width='1.8'/%3E%3C/svg%3E") right center no-repeat}
+.tray{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(10px,2vw,22px)}
+.ck{position:relative;aspect-ratio:1;border:0;background:none;padding:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:20px;color:inherit;font:inherit}
+.ck:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
+.ck .cw{display:flex;align-items:center;justify-content:center;width:100%;height:100%;transform:rotate(var(--rot));transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s;filter:drop-shadow(0 8px 10px rgba(70,35,10,.2))}
+.ck img{max-width:100%;max-height:100%;display:block}
+.ck:hover .cw{transform:rotate(calc(var(--rot) - 6deg)) scale(1.06)}
+.ck .n{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);min-width:44px;height:44px;padding:0 8px;border-radius:22px;background:var(--icing);color:#8E3B1B;font:700 22px/44px Sentinel,Fraunces,Georgia,serif;box-shadow:0 2px 0 rgba(120,60,20,.25)}
+.ck.locked .cw{filter:grayscale(.35) opacity(.55) drop-shadow(0 6px 8px rgba(70,35,10,.12))}
+.ck.locked .n{background:var(--bg2);color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ck.today .n{background:#8E3B1B;color:var(--icing)}
+.ck.bitten img{--b1:radial-gradient(circle 21px at var(--bx) var(--by),#0000 96%,#000);--b2:radial-gradient(circle 15px at var(--bx2) var(--by2),#0000 96%,#000);-webkit-mask:var(--b1),var(--b2);-webkit-mask-composite:source-in;mask:var(--b1),var(--b2);mask-composite:intersect}
+.ck.crunch .cw{animation:crunch .45s ease}
+@keyframes crunch{30%{transform:rotate(calc(var(--rot) + 8deg)) scale(1.12)}60%{transform:rotate(calc(var(--rot) - 5deg)) scale(.96)}}
+.ck.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.puff{position:fixed;border-radius:50%;background:#fff;pointer-events:none;z-index:50}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:0;padding:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(880px,94vw);max-height:92vh;box-shadow:0 24px 60px rgba(70,40,20,.18),0 2px 8px rgba(70,40,20,.08)}
+dialog::backdrop{background:rgba(237,234,226,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:pop .4s cubic-bezier(.2,1.3,.4,1)}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.ph{position:relative;min-height:360px;background:linear-gradient(160deg,#C9B49A,#9E7B5B 55%,#6F5038);display:flex;align-items:flex-end;padding:18px;color:#FBF6EC;font-size:14px}
+.ph .tag{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--dark);font:600 13px var(--sansui);padding:7px 14px;border-radius:999px;max-width:90%;box-shadow:var(--shadow)}
+.ph.nofoto{background:#EDEAE2 url(bg/natal.webp) center/cover;align-items:center;justify-content:center}
+.ph.nofoto .st{position:static;height:62%;max-width:70%;transform:rotate(-6deg)}
+.ph .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .tag{position:relative}
+.ph .st{position:absolute;top:18px;right:18px;height:110px;width:auto;max-width:130px;object-fit:contain;transform:rotate(8deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.body{padding:clamp(20px,3vw,36px);overflow:auto;max-height:92vh}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:5px 12px;font:600 13px var(--sansui);color:var(--dark);box-shadow:var(--shadow)}
+.pin{width:14px;height:14px;fill:var(--brown)}
+.body h3{font:700 clamp(26px,3vw,34px)/1.08 Sentinel,Fraunces,Georgia,serif;color:var(--tc);margin:0 0 14px;text-wrap:balance}
+.letter{font:400 20px/1.45 Sentinel,Fraunces,Georgia,serif;margin:0 0 18px}
+.note{font-size:13px;color:var(--mute)}
+.x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:var(--dark);color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:3}
+.opt{display:block;position:relative;width:100%;text-align:left;margin:8px 0;padding:12px 14px;min-height:48px;border:0;border-radius:999px;background:#fff;box-shadow:var(--shadow);color:var(--dark);font:500 16px var(--sansui),sans-serif;cursor:pointer;overflow:hidden}
+.opt .bar{position:absolute;inset:0 auto 0 0;width:0;background:color-mix(in srgb,var(--brown) 20%,transparent);transition:width .8s ease}
+.opt span{position:relative;display:flex;justify-content:space-between;gap:8px}
+.opt.me{box-shadow:inset 0 0 0 2px var(--brown),var(--shadow)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text]{flex:1 1 200px;font:16px var(--sansui);padding:10px 22px;min-height:52px;border:0;border-radius:999px;background:#fff;box-shadow:var(--shadow);color:var(--dark)}
+input[type=text]:focus{outline:2px solid var(--brown)}
+.btn.ghost{background:var(--dark);color:#fff}.btn.ghost:hover{background:#333}
+.err{color:#C0392B;font-size:14px;min-height:20px;margin-top:4px}
+.sugar{position:absolute;inset:0;width:100%;height:100%}
+ol.why{padding-left:1.2em;margin:0 0 16px}ol.why li{margin:6px 0}
+footer{text-align:center;color:var(--mute);font-size:14px}
+@media(max-width:700px){.dl{grid-template-columns:1fr}.ph{min-height:220px}.float.hide-s{display:none}.tray{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.ck .n{height:38px;line-height:38px;min-width:38px;font-size:19px}}
+</style>
+</head>
+<body>
+<header class="band hero" id="top">
+  <canvas id="flour" aria-hidden="true"></canvas>
+  
+  <div class="float hide-s" style="width:min(22vw,230px);left:-2vw;top:4%;--r2:-4deg;transform:rotate(-14deg)"><img src="img/bicicleta.webp" alt=""></div>
+  <div class="float" style="width:min(9vw,90px);right:6vw;top:6%;transform:rotate(28deg);animation-delay:-2s"><img src="img/garrafa.webp" alt=""></div>
+  <div class="float" style="width:min(10vw,100px);left:5vw;bottom:10%;transform:rotate(-12deg);animation-delay:-4s"><img src="img/copo.webp" alt=""></div>
+  <div class="float hide-s" style="width:min(24vw,250px);right:-3vw;bottom:8%;transform:rotate(-8deg);animation-delay:-1s"><img src="img/leitao.webp" alt=""></div>
+  <div class="float hide-s" style="width:min(14vw,150px);right:20vw;bottom:-4%;transform:rotate(10deg);animation-delay:-3s"><img src="img/arvore.webp" alt=""></div>
+  <div class="inner">
+    <img class="logo" src="img/logo.webp" alt="Rota da Bairrada" width="200" height="74">
+    <h1>Querido Pai Natal,</h1>
+    <p class="lead">este Natal, gostava que te demorasses um bocadinho mais por aqui. Há lugares que merecem ser descobertos sem pressa.</p>
+    <div class="count" id="count"></div>
+    <a class="cta" href="#calendario">Abrir o calendário ↓</a>
+  </div>
+</header>
+
+<main class="band" id="calendario">
+  <div class="tray-head">
+    <h2>Uma bolacha por dia, até ao Natal</h2>
+    
+  </div>
+  <div class="tray" id="tray"></div>
+</main>
+
+<footer class="band">Todos os dias, uma nova bolacha aqui e nas nossas stories.<br><a href="https://www.instagram.com/rotadabairrada/" target="_blank" rel="noopener" style="color:var(--brown);font-weight:600">Segue a Rota da Bairrada no Instagram</a></footer>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="dados.js"></script>
+<script>
+{
+const D=(window.DIAS||[]).map(d=>({n:d.dia,t:d.titulo||'',l:d.carta||'',c:d.bolacha||'arvore',k:d.tipo||'normal',loc:d.local||'',foto:d.foto||'',cap:d.legenda||'',link:d.link||'',cur:d.curiosidade||'',mot:d.motivos||[],q:d.pergunta||''})).sort((a,b)=>a.n-b.n);
+const BITES={arvore:[[74,-2,62,2],[-3,72,1,84],[103,68,99,80],[26,-2,38,2]],copo:[[102,26,98,40],[-2,22,2,36],[72,-3,58,1],[28,-3,42,1]],bicicleta:[[74,-3,60,4],[-3,64,1,78],[103,64,99,78],[8,26,2,40]],garrafa:[[104,14,100,26],[-4,58,0,70],[104,60,100,72],[-4,14,0,26]],leitao:[[101,38,97,58],[-2,40,2,56],[50,-3,62,1],[82,-3,92,4]]};
+const biteFor=(c,n)=>{const v=BITES[c],b=v[(n*5+Math.floor(n/3))%v.length];return`--bx:${b[0]}%;--by:${b[1]}%;--bx2:${b[2]}%;--by2:${b[3]}%`};
+const $=s=>document.querySelector(s),tray=$('#tray'),dlg=$('#dlg'),toast=$('#toast');
+const IG='https://www.instagram.com/rotadabairrada/';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let opened=new Set(store.get('rb-opened',[]));
+
+function realDay(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+  if(p[1]===12)return Math.min(p[2],25);return p[1]===1&&p[2]<7?25:0}
+const PRE=Math.min(25,Math.max(0,parseInt(new URLSearchParams(location.search).get('pre'))||0));
+const today=()=>PRE||realDay();
+
+function count(){const d=today(),c=$('#count');
+  c.textContent=d===0?'A primeira janela abre a 1 de dezembro.':d>=25?'Todas as janelas estão abertas. Feliz Natal!':`Hoje abre a janela ${d}. Faltam ${25-d} até ao Natal.`}
+
+function draw(){const d=today();
+  tray.innerHTML=D.map(x=>{const lk=x.n>d,b=opened.has(x.n)&&!lk;
+    return `<button class="ck${lk?' locked':''}${x.n===d?' today':''}${b?' bitten':''}" data-n="${x.n}" style="--rot:${((x.n*37)%17)-8}deg" aria-label="Dia ${x.n}${lk?', ainda fechado':''}"><span class="cw"><img src="img/${x.c}.webp" alt="" style="${biteFor(x.c,x.n)}"></span><span class="n">${x.n}</span></button>`}).join('');
+  count()}
+
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove('on'),2600)}
+
+function puff(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect();
+  for(let i=0;i<18;i++){const s=document.createElement('div'),z=3+Math.random()*6,a=Math.random()*6.283,d=40+Math.random()*60;
+    s.className='puff';s.style.cssText+=`width:${z}px;height:${z}px;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;document.body.appendChild(s);
+    s.animate([{transform:'translate(0,0)',opacity:.95},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-20}px)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
+
+tray.addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const n=+b.dataset.n;
+  if(n>today()){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(`Ainda não! Esta bolacha só se trinca a ${n} de dezembro.`);return}
+  b.classList.add('crunch');puff(b);
+  setTimeout(()=>{b.classList.remove('crunch');b.classList.add('bitten');opened.add(n);store.set('rb-opened',[...opened]);open(n)},420)});
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function extra(x){
+  const btn=(href,txt,cls='btn')=>`<div class="row"><a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener">${txt}</a></div>`;
+  switch(x.k){
+  case 'sondagem':return (x.q?`<p class="serif" style="font-weight:600;margin:0 0 6px">${esc(x.q)}</p>`:'')+`<p style="margin:0 0 14px">Vota na sondagem de hoje nas nossas stories.</p>`+btn(IG,'Votar no Instagram');
+  case 'adivinha':return `<p class="serif" style="font-weight:600;margin:0 0 6px">Consegues adivinhar onde estamos?</p><p style="margin:0 0 14px">Deixa o teu palpite nas nossas stories. A resposta chega amanhã.</p>`+btn(IG,'Responder no Instagram');
+  case 'motivos':return x.mot.length?`<p class="serif" style="font-weight:600;margin:0 0 6px">Três motivos para lá ir</p><ol class="why">${x.mot.map(m=>`<li>${esc(m)}</li>`).join('')}</ol>`:'';
+  case 'sabor':return x.cur?`<p style="margin:0 0 14px"><b class="serif" style="color:var(--tc)">Sabias que…</b> ${esc(x.cur)}</p>`:'';
+  case 'oferta':return x.link?btn(x.link,'Oferecer esta experiência'):'';
+  case 'postal':return `<div class="row"><button class="btn" id="cp">Copiar ligação do calendário</button></div>`;
+  case 'brinde':return `<div class="row"><button class="btn" id="tt">Fazer um brinde</button></div>`;
+  default:return x.link?btn(x.link,'Planear a visita','btn ghost'):''}}
+
+function open(n){const x=D.find(d=>d.n===n);if(!x)return;const isG=x.k==='adivinha',vid=x.k==='video',hasF=!!x.foto;
+  const tag=!hasF?'':(isG?'Onde estamos?':x.cap);
+  dlg.innerHTML=`<button class="x" aria-label="Fechar">×</button><div class="dl">
+  <div class="ph${hasF?'':' nofoto'}" id="ph">${hasF?`<img class="pic" src="photos/${esc(x.foto)}" alt="${esc(x.cap||x.t)}">`:''}${isG&&hasF?'<canvas class="sugar" id="sg"></canvas>':''}<img class="st" src="img/${esc(x.c)}.webp" alt="">${tag?`<span class="tag">${vid?'▶ ':''}${esc(tag)}</span>`:''}</div>
+  <div class="body"><div class="meta"><span>${n} de dezembro</span>${x.loc?`<span class="pill"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(x.loc)}</span>`:''}</div>
+  <h3 id="dt">${esc(x.t)}</h3><p class="letter">«${esc(x.l)}»</p>${extra(x)}</div></div>`;
+  dlg.showModal();wire(x)}
+
+function wire(x){
+  dlg.querySelector('.x').onclick=()=>dlg.close();
+  const cv=$('#sg');if(cv){const ph=$('#ph'),ctx=cv.getContext('2d');cv.width=ph.clientWidth;cv.height=ph.clientHeight;
+    ctx.fillStyle='#F4EFE6';ctx.fillRect(0,0,cv.width,cv.height);for(let i=0;i<cv.width*cv.height/90;i++){ctx.fillStyle=Math.random()>.5?'#fff':'#E2D9CB';ctx.fillRect(Math.random()*cv.width,Math.random()*cv.height,2,2)}}
+  const cp=$('#cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);say('Ligação copiada.')}catch(e){say('Não foi possível copiar aqui.')}};
+  const tt=$('#tt');if(tt)tt.onclick=()=>{for(let i=0;i<3;i++)setTimeout(()=>puff(tt),i*180);say('Tchim-tchim! Feliz Natal.')}}
+
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+
+
+const fl=$('#flour');function flour(){const r=fl.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),c=fl.getContext('2d');fl.width=r.width*dpr;fl.height=r.height*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+  let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  for(let i=0;i<6;i++){const x=r.width*(.15+rnd()*.7),y=r.height*(.2+rnd()*.6),rad=140+rnd()*220,g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,r.width,r.height)}
+  c.fillStyle='#fff';for(let i=0;i<r.width*r.height/420;i++){c.globalAlpha=.25+rnd()*.6;const z=.9+rnd()*1.6;c.fillRect(rnd()*r.width,rnd()*r.height,z,z)}
+  c.globalAlpha=.7;c.strokeStyle='#fff';c.lineCap='round';
+  for(let k=0;k<7;k++){let x=rnd()*r.width,y=rnd()*r.height,ang=rnd()*6.28;const len=250+rnd()*450,bend=(rnd()-.5)*.005;c.lineWidth=1.6+rnd()*2;c.setLineDash([2+rnd()*3,7+rnd()*9]);c.beginPath();c.moveTo(x,y);for(let s=0;s<len;s+=6){ang+=bend*6;x+=Math.cos(ang)*6;y+=Math.sin(ang)*6;c.lineTo(x,y)}c.stroke()}
+  c.setLineDash([]);c.globalAlpha=1}
+const ro=new ResizeObserver(flour);ro.observe(fl);
+draw();
+}
+</script>
+</body>
+</html>
