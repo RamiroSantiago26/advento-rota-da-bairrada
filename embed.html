@@ -95,6 +95,18 @@ input[type=text]:focus{outline:2px solid var(--brown)}
 ol.why{padding-left:1.2em;margin:0 0 16px}ol.why li{margin:6px 0}
 footer{text-align:center;color:var(--mute);font-size:14px}
 @media(max-width:700px){.dl{grid-template-columns:1fr}.ph{min-height:220px}.float.hide-s{display:none}.tray{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.ck .n{height:38px;line-height:38px;min-width:38px;font-size:19px}}
+
+/* ===== Bloco para iframe: grelha 5x5 quadrada, fundo transparente, sem scroll ===== */
+html,body{background:transparent!important;overflow:hidden}
+body{margin:0}
+#calendario{padding:2vw!important}
+#calendario .tray-head{display:none}
+#calendario .tray{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:1.5vw!important;max-width:none!important;margin:0!important}
+#calendario .ck{padding:1vw!important;border-radius:3vw}
+#calendario .ck .n{min-width:max(24px,4.6vw)!important;height:max(24px,4.6vw)!important;line-height:max(24px,4.6vw)!important;font-size:max(13px,2.3vw)!important;padding:0 .6vw!important;bottom:.2vw!important}
+dialog{inset:auto 0 auto 0!important;margin:0 auto!important;max-height:calc(100vh - 16px)!important;overflow:auto;width:min(880px,calc(100vw - 16px))!important}
+dialog .body{max-height:none!important;overflow:visible!important}
+@media(max-width:700px){dialog{border-radius:16px!important}dialog .ph{min-height:0!important;height:64px;padding:8px 12px!important}dialog .ph .st{height:48px!important;top:8px!important;right:56px!important}dialog .ph.nofoto .st{position:absolute!important;transform:rotate(-6deg)}dialog .ph .tag{font-size:11px!important;padding:4px 10px!important}dialog .body{padding:12px 16px 16px!important}dialog .meta{font-size:12px!important;margin-bottom:4px!important}dialog .body h3{font-size:19px!important;margin:0 0 6px!important}dialog .letter{font-size:15px!important;margin:0 0 10px!important}dialog .btn{min-height:40px!important;padding:0 18px!important;font-size:14px!important}dialog .x{width:36px!important;height:36px!important;top:14px!important;right:10px!important;font-size:18px!important}dialog p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -144,7 +156,7 @@ function puff(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)retu
     s.className='puff';s.style.cssText+=`width:${z}px;height:${z}px;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;document.body.appendChild(s);
     s.animate([{transform:'translate(0,0)',opacity:.95},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-20}px)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}}
 
-tray.addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const n=+b.dataset.n;
+tray.addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;window.__ck=b;const n=+b.dataset.n;
   if(n>today()){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say(`Ainda não! Esta bolacha só se trinca a ${n} de dezembro.`);return}
   b.classList.add('crunch');puff(b);
   setTimeout(()=>{b.classList.remove('crunch');b.classList.add('bitten');opened.add(n);store.set('rb-opened',[...opened]);open(n)},420)});
@@ -169,7 +181,9 @@ function open(n){const x=D.find(d=>d.n===n);if(!x)return;const isG=x.k==='adivin
   <div class="ph${hasF?'':' nofoto'}" id="ph">${hasF?`<img class="pic" src="photos/${esc(x.foto)}" alt="${esc(x.cap||x.t)}">`:''}${isG&&hasF?'<canvas class="sugar" id="sg"></canvas>':''}<img class="st" src="img/${esc(x.c)}.webp" alt="">${tag?`<span class="tag">${vid?'▶ ':''}${esc(tag)}</span>`:''}</div>
   <div class="body"><div class="meta"><span>${n} de dezembro</span>${x.loc?`<span class="pill"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(x.loc)}</span>`:''}</div>
   <h3 id="dt">${esc(x.t)}</h3><p class="letter">«${esc(x.l)}»</p>${extra(x)}</div></div>`;
-  dlg.showModal();wire(x)}
+  dlg.showModal();wire(x);
+  const r=window.__ck&&window.__ck.getBoundingClientRect(),h=dlg.offsetHeight,c=r?r.top+r.height/2:innerHeight/2;
+  dlg.style.top=Math.round(Math.max(8,Math.min(innerHeight-h-8,c-h/2)))+'px'}
 
 function wire(x){
   dlg.querySelector('.x').onclick=()=>dlg.close();
